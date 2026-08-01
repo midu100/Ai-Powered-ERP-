@@ -1,0 +1,558 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   ERP DESIGN SYSTEM — premium light
+
+   Panel ("Ventorie") er design language-i ekhane. Token er NAM gulo
+   hubohu ek rakha hoyeche — tai duita product ek poribar-er mone hoy,
+   ar ekta project e shekha jinis onno tay khete hoy na.
+
+   Mul niyom: chrome ta NIROB, data-i ekmatro rongin jinis.
+
+   • Canvas = neutral light grey, card = shada. Furniture chup thake,
+     shonkha gulo chokhe pore.
+   • Primary action + active nav = prai kalo. Neutral dark mane brand ta
+     kono hue er sathe bandha na, ar shada-r upor eta sorbochcho contrast dey.
+   • Lime = brand accent. SHUDHU data highlight e. Kokhono boro text e noy
+     (halka rong, pora jay na).
+   • Green ↑ / Red ↓ = delta. Sathe SOB SOMOY tir-chinho, tai rong na
+     dekhleo bojha jay (colour-blind).
+
+   ERP-er jonno joga holo: --color-vacant / --color-occupied (unit status),
+   ar Bangla numeral er jonno .num-bn.
+   ============================================================ */
+
+@theme {
+    /* ---- Brand: lime. Signature accent — fill, highlight, chart mark. */
+    --color-lime: #c9f231;
+    --color-lime-deep: #6e9200; /* text/line e nirapod — 3:1 contrast pass kore */
+    --color-lime-soft: #f1fbd0;
+
+    /* ---- Neutral dark scale (primary action, active nav, dark panel) */
+    --color-espresso: #0f1115;
+    --color-coffee: #191d24;
+    --color-mocha: #2b313b;
+    --color-latte: #9aa1ab;
+    --color-foam: #ffffff;
+
+    /* ---- Surfaces */
+    --color-canvas: #f2f3f5;
+    --color-surface: #ffffff;
+    --color-sunken: #f6f7f9;
+
+    /* ---- Ink */
+    --color-ink: #0f1115;
+    --color-ink-soft: #656d78;
+    --color-ink-faint: #9aa1ab;
+
+    /* ---- Lines. Prai adrishyo — card gulo shadow noy, kinara diye alada hoy. */
+    --color-line: #ecedf0;
+    --color-line-strong: #dcdee3;
+
+    /* ---- Accent (AI, info, focus ring, primary chart series) */
+    --color-accent: #6e9200;
+    --color-accent-deep: #55700a;
+    --color-accent-soft: #f1fbd0;
+
+    /* ---- Semantic: taka elo / munafa / upore */
+    --color-money: #15a34a;
+    --color-money-soft: #e6f8ed;
+
+    /* ---- Semantic: khoti / bokeya / niche */
+    --color-alert: #e5484d;
+    --color-alert-soft: #fdebec;
+
+    /* ---- Semantic: sotorkota (meyad shesh hocche, kisti due) */
+    --color-warn: #d97706;
+    --color-warn-soft: #fef3e2;
+
+    /* ---- Login page-er gorom off-white. Canvas-er thanda grey-er cheye
+            alada, tai login theke app-e dhukle "bhitore elam" bhab hoy. */
+    --color-cream: #faf1dc;
+    --color-cream-line: #e6dcc2;
+
+    /* ---- Premium accent, sparingly */
+    --color-gold: #a16207;
+    --color-gold-soft: #fdf6e3;
+
+    /* ---- Unit status. Real estate e eta protita screen e lage, tai
+            semantic token — protibar hex likhte hobe na. */
+    --color-vacant: #d97706;
+    --color-vacant-soft: #fef3e2;
+    --color-occupied: #15a34a;
+    --color-occupied-soft: #e6f8ed;
+    --color-booked: #6e9200;
+    --color-booked-soft: #f1fbd0;
+    --color-sold: #2b313b;
+    --color-sold-soft: #eef0f3;
+
+    /* ---- Fonts */
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-bangla: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    /* ---- Depth. Prai nai — premium light UI te kinara-i jothesto. */
+    --shadow-card: 0 1px 2px rgb(15 17 21 / 0.04);
+    --shadow-lift: 0 2px 4px rgb(15 17 21 / 0.04), 0 10px 24px -12px rgb(15 17 21 / 0.12);
+    --shadow-pop: 0 8px 18px rgb(15 17 21 / 0.07), 0 28px 60px -24px rgb(15 17 21 / 0.2);
+}
+
+@layer base {
+    html {
+        -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+        @apply text-ink font-sans;
+        background-color: var(--color-canvas);
+    }
+
+    /* Bangla mode e pura app Bangla font stack e jay */
+    html[lang='bn'] body,
+    :lang(bn) {
+        font-family: var(--font-bangla);
+    }
+
+    /* Shonkha sob somoy mono + tabular, tai column gulo line-e thake */
+    .num {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.02em;
+    }
+
+    /* Bangla onko (১২৩) mono font e nai — oi khetre Bangla stack e rakhi,
+       kintu tabular width thake, tai table-e column tobu-o mile jay. */
+    .num-bn {
+        font-family: var(--font-bangla);
+        font-variant-numeric: tabular-nums;
+    }
+
+    ::selection {
+        background: var(--color-lime);
+        color: var(--color-ink);
+    }
+
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-line-strong) transparent;
+    }
+    *::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+    *::-webkit-scrollbar-thumb {
+        @apply bg-line-strong rounded-full;
+    }
+    *::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+    }
+}
+
+/* ============================================================
+   Components
+
+   ⚠️ Tailwind v4 e @apply diye NIJER component class reference kora
+   jay na (shudhu asol utility). Tai variant gulo base ke @apply kore na —
+   base style ta selector list e ek shathe deoa hoy.
+   ============================================================ */
+@layer components {
+    /* ---- Surface */
+    .card,
+    .card-pad,
+    .form-sec {
+        background-color: var(--color-surface);
+        @apply border border-line rounded-[14px];
+    }
+    .card-pad {
+        @apply p-5;
+    }
+
+    /* ---- Buttons */
+    .btn,
+    .btn-primary,
+    .btn-money,
+    .btn-ghost,
+    .btn-danger,
+    .btn-accent,
+    .btn-lime {
+        @apply inline-flex items-center justify-center gap-2 rounded-[10px] px-4 py-2.5 text-sm font-semibold
+           transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+    }
+    .btn-primary {
+        @apply bg-espresso text-white active:scale-[0.98];
+    }
+    .btn-primary:hover:not(:disabled) {
+        @apply bg-mocha;
+    }
+    /* Lime button — dark text, karon lime er upor shada lekha pora jay na */
+    .btn-lime {
+        background-color: var(--color-lime);
+        @apply text-ink active:scale-[0.98];
+    }
+    .btn-lime:hover:not(:disabled) {
+        @apply brightness-95;
+    }
+    .btn-accent {
+        @apply bg-accent text-white active:scale-[0.98];
+    }
+    .btn-accent:hover:not(:disabled) {
+        @apply bg-accent-deep;
+    }
+    .btn-money {
+        @apply bg-money text-white active:scale-[0.98];
+    }
+    .btn-money:hover:not(:disabled) {
+        @apply brightness-105;
+    }
+    .btn-ghost {
+        background-color: var(--color-surface);
+        @apply text-ink border border-line;
+    }
+    .btn-ghost:hover:not(:disabled) {
+        @apply bg-sunken border-line-strong;
+    }
+    .btn-danger {
+        @apply bg-alert-soft text-alert border border-alert/20;
+    }
+    .btn-danger:hover:not(:disabled) {
+        @apply bg-alert text-white;
+    }
+
+    /* ---- Premium finish. Solid button gulor upor diye ekta alo bule jay,
+          ar hover e ektu upore othe. */
+    .btn-primary,
+    .btn-lime,
+    .btn-money,
+    .btn-accent,
+    .btn-danger {
+        position: relative;
+        overflow: hidden;
+    }
+    .btn-primary::after,
+    .btn-lime::after,
+    .btn-money::after,
+    .btn-accent::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image: linear-gradient(
+            115deg,
+            transparent 35%,
+            rgb(255 255 255 / 0.25) 50%,
+            transparent 65%
+        );
+        transform: translateX(-130%);
+        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-primary:hover:not(:disabled)::after,
+    .btn-lime:hover:not(:disabled)::after,
+    .btn-money:hover:not(:disabled)::after,
+    .btn-accent:hover:not(:disabled)::after {
+        transform: translateX(130%);
+    }
+    .btn-primary:hover:not(:disabled) {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px -6px rgb(15 17 21 / 0.45);
+    }
+    .btn-lime:hover:not(:disabled) {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 22px -8px rgb(201 242 49 / 0.9);
+    }
+    .btn-money:hover:not(:disabled) {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px -6px rgb(21 163 74 / 0.5);
+    }
+    .btn-primary:active:not(:disabled),
+    .btn-lime:active:not(:disabled),
+    .btn-money:active:not(:disabled) {
+        transform: translateY(0) scale(0.985);
+    }
+
+    .btn-sm {
+        @apply px-3 py-1.5 text-[13px] rounded-lg;
+    }
+    .btn-xl {
+        @apply px-5 py-3.5 text-[15px] rounded-[12px];
+    }
+    .btn-icon {
+        @apply inline-flex items-center justify-center h-9 w-9 rounded-[10px] text-ink-soft shrink-0
+           transition-colors duration-150 hover:bg-sunken hover:text-ink;
+    }
+
+    /* ---- Page er upore sticky action bar */
+    .page-bar {
+        @apply sticky top-16 z-10 -mx-4 sm:-mx-6 px-4 sm:px-6 py-3 mb-5
+           flex items-center justify-between gap-3 flex-wrap border-b border-line;
+        background-color: var(--color-canvas);
+    }
+
+    /* ---- Form */
+    .form-sec {
+        @apply p-5 sm:p-6;
+    }
+    .form-sec-title {
+        @apply text-[14px] font-bold text-ink tracking-tight;
+    }
+    .form-sec-hint {
+        @apply mt-1 text-[12.5px] text-ink-soft leading-snug;
+    }
+    .label {
+        @apply block text-[13px] font-semibold text-ink-soft mb-1.5;
+    }
+    .input,
+    .input-num,
+    .select,
+    .textarea {
+        background-color: var(--color-surface);
+        @apply w-full rounded-[10px] border border-line px-3.5 py-2.5 text-sm text-ink
+           placeholder:text-ink-faint transition-all duration-150;
+    }
+    .input:focus,
+    .input-num:focus,
+    .select:focus,
+    .textarea:focus {
+        @apply outline-none border-accent;
+        box-shadow: 0 0 0 4px rgb(110 146 0 / 0.12);
+    }
+    .input-num {
+        @apply text-right;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.02em;
+    }
+    .textarea {
+        @apply min-h-[92px] resize-y;
+    }
+    .select {
+        @apply appearance-none bg-no-repeat pr-9;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239aa1ab' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+        background-position: right 0.75rem center;
+    }
+    .select-pill {
+        @apply rounded-full border border-line bg-surface pl-3.5 pr-8 py-1.5 text-[12.5px] font-semibold text-ink-soft;
+    }
+
+    /* ---- Badges */
+    .badge,
+    .badge-money,
+    .badge-warn,
+    .badge-alert,
+    .badge-accent,
+    .badge-gold,
+    .badge-mute,
+    .badge-dark {
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold
+           uppercase tracking-wide;
+    }
+    .badge-money {
+        @apply bg-money-soft text-money;
+    }
+    .badge-warn {
+        @apply bg-warn-soft text-warn;
+    }
+    .badge-alert {
+        @apply bg-alert-soft text-alert;
+    }
+    .badge-accent {
+        @apply bg-accent-soft text-accent-deep;
+    }
+    .badge-gold {
+        @apply bg-gold-soft text-gold;
+    }
+    .badge-mute {
+        @apply bg-sunken text-ink-soft;
+    }
+    .badge-dark {
+        @apply bg-espresso text-white;
+    }
+
+    /* ---- Unit status pill. Real estate-er sob screen e ei char-ta obostha. */
+    .pill-vacant {
+        @apply bg-vacant-soft text-vacant;
+    }
+    .pill-occupied {
+        @apply bg-occupied-soft text-occupied;
+    }
+    .pill-booked {
+        @apply bg-booked-soft text-booked;
+    }
+    .pill-sold {
+        @apply bg-sold-soft text-sold;
+    }
+
+    /* ---- Table */
+    .th {
+        @apply px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider text-ink-faint
+           border-b border-line whitespace-nowrap;
+    }
+    .td {
+        @apply px-4 py-3.5 text-sm text-ink border-b border-line/70 align-middle;
+    }
+    .tr-hover {
+        @apply transition-colors duration-150 hover:bg-sunken;
+    }
+
+    /* ---- Headings */
+    .h-section {
+        @apply text-[15px] font-bold text-ink tracking-tight;
+    }
+    .h-page {
+        @apply text-[24px] font-extrabold text-ink tracking-[-0.025em];
+    }
+    .nav-group {
+        @apply px-3 pt-5 pb-2 text-[10.5px] font-bold uppercase tracking-[0.13em] text-ink-faint;
+    }
+
+    /* ---- Segmented control */
+    .segment {
+        background-color: var(--color-sunken);
+        @apply inline-flex rounded-[10px] p-1;
+    }
+    .segment-item {
+        @apply px-3.5 py-2 rounded-lg text-[13px] font-semibold text-ink-soft
+           transition-all duration-200 hover:text-ink;
+    }
+    .segment-item-on {
+        background-color: var(--color-surface);
+        @apply text-ink shadow-card;
+    }
+
+    /* ---- Auth page. App-er bakita chowkosh (rounded-[10px]), kintu login-ta
+            icche kore golakar ar norom — eta product noy, dorja. Ekhankar
+            class gulo SHUDHU login page e, na hole app-er bhasha bhenge jabe. */
+    .auth-cream {
+        background-color: var(--color-cream);
+    }
+    /* Kinara ache tai field-ta cream-er upor sposhto bosche. Border chara
+       shudhu shada rounded box gulo bheshe thakto. */
+    .auth-input {
+        background-color: var(--color-surface);
+        border: 1.5px solid var(--color-cream-line);
+        @apply w-full rounded-full px-6 py-3.5 text-[14px] text-ink
+           outline-none transition-all duration-200 placeholder:text-ink-faint;
+    }
+    .auth-input:hover:not(:focus) {
+        border-color: var(--color-line-strong);
+    }
+    .auth-input:focus {
+        border-color: var(--color-espresso);
+        box-shadow: 0 0 0 3px rgb(201 242 49 / 0.35);
+    }
+    .auth-btn {
+        @apply inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-4
+           text-[15px] font-bold transition-all duration-200
+           disabled:opacity-50 disabled:cursor-not-allowed;
+        background-color: var(--color-espresso);
+        @apply text-white active:scale-[0.98];
+    }
+    .auth-btn:hover:not(:disabled) {
+        background-color: var(--color-mocha);
+    }
+    /* Dan pasher panel-er button — chhobir upor, tai kinara-i sob, bhora noy */
+    .auth-btn-outline {
+        @apply inline-flex items-center justify-center rounded-full border-2 border-white/80
+           px-12 py-3.5 text-[15px] font-bold text-white transition-all duration-200
+           hover:bg-white hover:text-ink active:scale-[0.98];
+    }
+    .auth-link {
+        @apply font-bold text-accent-deep transition-colors hover:text-ink;
+    }
+
+    /* ---- Meter (occupancy, collection rate) */
+    .meter {
+        @apply h-1.5 w-full rounded-full overflow-hidden;
+        background-color: var(--color-sunken);
+    }
+    .meter-fill {
+        @apply h-full rounded-full transition-[width] duration-500;
+        background-color: var(--color-lime);
+    }
+
+    /* ---- AI surface. Chat, insight, draft — ei gulo "AI bolche" bujhate
+            ekta halka accent kinara pay, kintu card-er shanto bhab noshto kore na. */
+    .card-ai {
+        background-color: var(--color-surface);
+        @apply border border-accent/25 rounded-[14px];
+    }
+    .ai-mark {
+        @apply inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-accent-deep;
+    }
+}
+
+/* ============================================================
+   Motion. Chhoto, eased, ar kokhono emon shonkhar upor noy ja
+   ek nojore thik kore porte hobe.
+   ============================================================ */
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes slide-in-right {
+    from {
+        opacity: 0;
+        transform: translateX(28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+@keyframes pulse-soft {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.4;
+    }
+}
+@keyframes shimmer {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.animate-rise {
+    animation: rise 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-slide-in {
+    animation: slide-in-right 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.animate-pulse-soft {
+    animation: pulse-soft 1.4s ease-in-out infinite;
+}
+
+/* Skeleton — "loading" bojhay, "bhenge gache" noy */
+.skeleton {
+    @apply relative overflow-hidden rounded-[10px] bg-sunken;
+}
+.skeleton::after {
+    content: '';
+    @apply absolute inset-0;
+    transform: translateX(-100%);
+    background-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.65), transparent);
+    animation: shimmer 1.6s infinite;
+}
+
+/* OS setting mene chola — motion sickness sotti */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

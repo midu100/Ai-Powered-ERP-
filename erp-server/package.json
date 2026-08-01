@@ -1,0 +1,38 @@
+{
+  "name": "erp-server",
+  "version": "1.0.0",
+  "description": "AI-Powered ERP — backend (Express + Mongoose)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node --watch index.js",
+    "seed": "node services/seed.js",
+    "verify": "node tests/run-all.js"
+  },
+  "keywords": [
+    "erp",
+    "ai",
+    "express",
+    "mongoose"
+  ],
+  "author": "midu100",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cloudinary": "^2.10.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.0.0",
+    "multer": "^2.2.0",
+    "node-cron": "^4.6.0",
+    "nodemailer": "^9.0.3",
+    "puppeteer": "^25.4.0",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^11.2.0"
+  }
+}
+
